@@ -1,3 +1,5 @@
+> English version: [README.en.md](README.en.md)
+
 # Tradução PT-BR - The Legend of Zelda: Majora's Mask 3D (DekUI)
 
 Patch de tradução para a versão USA do jogo, aplicável sobre os seus próprios arquivos.
