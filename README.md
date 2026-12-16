@@ -50,6 +50,12 @@ python install.py --gmsg /caminho/use.gmsg --out use.ptbr.gmsg --mods /caminho/l
   `load/mods/0004000000125500/romfs/message/us/use.gmsg`.
 - Também é possível aplicar o patch na ROM (RomFS) com ferramentas de extração 3DS.
 
+## Capturas
+
+![Diálogo](docs/screenshots/dialogo.png)
+
+Mais em `docs/screenshots/` (diálogo, menu, cena e diálogo de NPC).
+
 ## Licença
 
 MIT para as ferramentas e o instalador; o texto traduzido é uma tradução de fã
