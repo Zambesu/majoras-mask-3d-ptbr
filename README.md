@@ -98,19 +98,28 @@ proposta. As referências oficiais foram consultadas em guias de terceiros.
 
 ## 🚀 Instalação
 
-Você precisa de **Python 3** e do seu próprio jogo, na **versão USA**. Não há
-dependências para instalar.
+Você precisa do seu próprio jogo, na **versão USA**, e do
+[Python](https://www.python.org/downloads/) 3.8 ou mais novo (no Windows, marque
+*Add python.exe to PATH* ao instalar). Não há outras dependências.
 
-1. Extraia o arquivo `message/us/use.gmsg` dos arquivos do seu jogo.
-2. Baixe o projeto:
-   ```
-   git clone https://github.com/Zambesu/majoras-mask-3d-ptbr.git
-   cd majoras-mask-3d-ptbr
-   ```
-3. Rode o instalador e siga as perguntas:
-   ```
-   python install.py
-   ```
+1. Baixe o projeto (**Code → Download ZIP**) e extraia todos os arquivos.
+2. Abra o instalador:
+   - **Windows:** dois cliques em `Instalar.bat`.
+   - **Linux e macOS:** `python3 instalador.py`
+3. Escolha a pasta do DekUI (ou o próprio `use.gmsg`), clique em **Aplicar tradução** e
+   siga as instruções da tela.
+
+No DekUI, o arquivo original fica em
+`Dekui\user\setup\original\romfs\message\us\use.gmsg`. Se a pasta ainda não existir,
+abra o jogo pelo menos uma vez. O instalador não altera esse arquivo: ele cria a pasta
+`Traducao-Amanhecer` ao lado do projeto.
+
+<details>
+<summary><b>Prefere o terminal?</b></summary>
+
+```
+python install.py
+```
 
 Ele gera o `use.ptbr.gmsg` e, se você quiser, já copia para a pasta de mods do emulador.
 Para fazer tudo sem perguntas:
@@ -118,6 +127,8 @@ Para fazer tudo sem perguntas:
 ```
 python install.py --gmsg caminho/use.gmsg --out use.ptbr.gmsg --mods caminho/load/mods
 ```
+
+</details>
 
 <details>
 <summary><b>Como saber se o meu <code>use.gmsg</code> é o certo?</b></summary>
@@ -128,16 +139,20 @@ O SHA-256 do arquivo original deve ser:
 ccd7a883b38ac11c785574f3761ca55322aa8dfd64d021fb0dfe2760648fad1b
 ```
 
-No Windows: `Get-FileHash use.gmsg`. No Linux: `sha256sum use.gmsg`.
+No Windows: `Get-FileHash use.gmsg`. No Linux: `sha256sum use.gmsg`. O instalador com
+janela confere isso sozinho.
 </details>
 
 ## 🎮 Emuladores
 
-- **Citra / Azahar / DekUI 1.x:** LayeredFS em
-  `load/mods/0004000000125500/romfs/message/us/use.gmsg` (renomeie o arquivo para `use.gmsg`).
-- **DekUI 2.0.0+:** use o importador oficial (General → Fan translation); ele rejeita
-  GMSG modificado solto na pasta de mods.
+- **DekUI 2.0.0+:** aperte **F1**, vá em *General → Fan translation → Import translation
+  folder...*, escolha a pasta `Traducao-Amanhecer` e reinicie o jogo.
+- **Citra / Azahar / DekUI 1.x:** copie a pasta `romfs` de dentro de `Traducao-Amanhecer`
+  para `load/mods/0004000000125500/`.
 - Também é possível aplicar o arquivo na ROM (RomFS) com ferramentas de extração 3DS.
+
+No DekUI 2.0, as mensagens de funções dele, como *Classic Saving* (inclusive o aviso de
+jogo salvo nas estátuas), continuam em inglês enquanto a função estiver ativada.
 
 ## 🛠️ Para quem quer mexer (ou fazer o próprio fork)
 

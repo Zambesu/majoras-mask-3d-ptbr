@@ -79,6 +79,27 @@ def preparar(arquivo: 'GmsgFile', patch: dict, limite: float = 17.0) -> dict[int
     return mensagens
 
 
+def montar(gmsg: str | Path, saida: str | Path, patch: dict) -> dict:
+    """Aplica a tradução sobre o use.gmsg e grava o resultado."""
+    arquivo = GmsgFile.load(gmsg)
+    mensagens = preparar(arquivo, patch)
+    validas = {}
+    for numero, segmentos in mensagens.items():
+        entrada = arquivo.message(numero)
+        if entrada is None:
+            continue
+        try:
+            total = sum(1 for t in gmsg_text.decode(entrada.payload) if t.kind == 'text')
+        except Exception:
+            continue
+        if len(segmentos) == total:
+            validas[numero] = segmentos
+    alteradas = arquivo.translate(validas)
+    resultado = arquivo.save(saida)
+    return {'alteradas': len(alteradas), 'validadas': resultado['messages'],
+            'ignoradas': sorted(mensagens.keys() - validas.keys())}
+
+
 class GmsgFile:
     def __init__(self, archive: gmsg.Archive):
         self.archive = archive

@@ -13,7 +13,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'tools'))
-import gmsg_text  # noqa: E402
 import mm3d_pack  # noqa: E402
 
 TITLE_ID = '0004000000125500'
@@ -51,27 +50,12 @@ def main() -> int:
     gmsg = Path(args.gmsg) if args.gmsg else ask_path('Caminho do use.gmsg do seu jogo: ')
     out = Path(args.out) if args.out else gmsg.with_name('use.ptbr.gmsg')
 
-    file = mm3d_pack.GmsgFile.load(gmsg)
-    messages = mm3d_pack.preparar(file, patch)
-    valid = {}
-    for message_id, segments in messages.items():
-        entry = file.message(message_id)
-        if entry is None:
-            continue
-        try:
-            count = sum(1 for token in gmsg_text.decode(entry.payload) if token.kind == 'text')
-        except Exception:
-            continue
-        if len(segments) == count:
-            valid[message_id] = segments
-
-    skipped = sorted(messages.keys() - valid.keys())
+    result = mm3d_pack.montar(gmsg, out, patch)
+    skipped = result['ignoradas']
     if skipped:
         print(f'AVISO: {len(skipped)} mensagens ignoradas (incompatíveis): {skipped[:10]}')
-    changed = file.translate(valid)
-    result = file.save(out)
-    print(f'OK: {len(changed)} mensagens traduzidas -> {out}')
-    print(f'   ({result["messages"]} mensagens validadas no arquivo)')
+    print(f'OK: {result["alteradas"]} mensagens traduzidas -> {out}')
+    print(f'   ({result["validadas"]} mensagens validadas no arquivo)')
 
     mods = Path(args.mods) if args.mods else None
     if mods is None and not args.yes:

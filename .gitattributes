@@ -1,0 +1,2 @@
+# o cmd do Windows precisa de CRLF, inclusive no ZIP baixado do GitHub
+*.bat text eol=crlf

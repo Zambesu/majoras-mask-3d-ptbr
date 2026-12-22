@@ -54,9 +54,22 @@ well-known Brazilian proverb, and the third uses an everyday Brazilian expressio
 - `termos.json` - item, mask, song and place names enforced across the whole game.
 - `docs/` - glossary, style guide (both in Portuguese) and screenshots.
 - `tools/` - GMSG codec, patcher and validator (`python tools/validate_patch.py`, needs your `use.gmsg` in the project root).
+- `instalador.py` / `Instalar.bat` - graphical installer.
 - `install.py` - cross-platform (Windows/Linux) terminal installer.
 
 ## Usage
+You need your own USA copy of the game and Python 3.8 or newer. Download the project,
+extract everything and:
+
+- **Windows:** double-click `Instalar.bat`.
+- **Linux and macOS:** run `python3 instalador.py`.
+
+Pick your DekUI folder (or `use.gmsg` itself) and follow the on-screen steps. With DekUI
+the original file is at `Dekui\user\setup\original\romfs\message\us\use.gmsg`. It is not
+modified: the installer creates a `Traducao-Amanhecer` folder. The installer interface is
+in Portuguese.
+
+Terminal alternative:
 ```
 python install.py
 ```
@@ -68,8 +81,11 @@ python install.py --gmsg /path/use.gmsg --out use.ptbr.gmsg --mods /path/load/mo
 ```
 
 ## Emulators
-- **DekUI 2.0.0+:** official importer (General -> Fan translation).
-- **Citra / Azahar / DekUI 1.x:** LayeredFS at `load/mods/0004000000125500/romfs/message/us/use.gmsg`.
+- **DekUI 2.0.0+:** press F1, go to *General -> Fan translation -> Import translation folder...*,
+  pick `Traducao-Amanhecer` and restart the game. Messages changed by enabled DekUI features,
+  such as *Classic Saving*, stay in English.
+- **Citra / Azahar / DekUI 1.x:** copy the `romfs` folder from `Traducao-Amanhecer` into
+  `load/mods/0004000000125500/`.
 - ROM patching also works with 3DS RomFS tools.
 
 ## Credits
