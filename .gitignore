@@ -1,3 +1,25 @@
+# Python
 __pycache__/
-*.pyc
-use.ptbr.gmsg
+*.py[cod]
+.venv/
+venv/
+
+# Dados do jogo (protegidos por direitos autorais) e saídas da montagem:
+# nunca vão para o repositório
+*.gmsg
+*.3ds
+*.cia
+*.cci
+*.cxi
+*.app
+romfs/
+exefs/
+
+# Editores, sistema e temporários
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.log

@@ -19,8 +19,63 @@ import json
 import struct
 from pathlib import Path
 
+import ajustes
 import gmsg
 import gmsg_text
+
+
+def _sem_repetidos(pares: list) -> dict:
+    resultado = dict(pares)
+    if len(resultado) != len(pares):
+        chaves = [chave for chave, _ in pares]
+        raise ValueError(f'chave repetida: {next(c for c in chaves if chaves.count(c) > 1)}')
+    return resultado
+
+
+def load_patch(path: str | Path) -> dict:
+    """patch.json com as correções de traducoes/*.json (em ordem de nome) por cima.
+
+    Cada correção é `"id": [todos os trechos]` ou `"id": {"índice": "trecho"}`.
+    A tabela de nomes em termos.json vem junto, na chave 'termos'.
+    """
+    path = Path(path)
+    patch = json.loads(path.read_text(encoding='utf-8'))
+    termos = path.parent / 'termos.json'
+    patch['termos'] = json.loads(termos.read_text(encoding='utf-8')) if termos.exists() else []
+    messages = patch['messages']
+    for extra in sorted(path.parent.glob('traducoes/*.json')):
+        changes = json.loads(extra.read_text(encoding='utf-8'), object_pairs_hook=_sem_repetidos)
+        for key, change in changes.items():
+            if isinstance(change, list):
+                messages[key] = change
+                continue
+            if key not in messages:
+                raise ValueError(f'{extra.name}: {key} não está no patch; informe todos os trechos')
+            segments = list(messages[key])
+            for index, text in change.items():
+                if not 0 <= int(index) < len(segments):
+                    raise ValueError(f'{extra.name}: {key} não tem o trecho {index}')
+                segments[int(index)] = text
+            messages[key] = segments
+    return patch
+
+
+def preparar(arquivo: 'GmsgFile', patch: dict, limite: float = 17.0) -> dict[int, list[str]]:
+    """Traduções prontas para aplicar: com os termos e as quebras ajustados."""
+    termos = ajustes.Termos(patch.get('termos', []))
+    entradas = {e.message_id: e for e in arquivo.archive.entries}
+    mensagens = {}
+    for chave, segmentos in patch['messages'].items():
+        numero = int(chave)
+        mensagens[numero] = segmentos
+        if numero not in entradas:
+            continue
+        tokens = gmsg_text.decode(entradas[numero].payload)
+        originais = [t.value for t in tokens if t.kind == 'text']
+        if len(originais) != len(segmentos):
+            continue
+        mensagens[numero] = ajustes.reajustar(tokens, originais, termos.aplicar(segmentos), limite)
+    return mensagens
 
 
 class GmsgFile:
@@ -139,12 +194,14 @@ def main() -> int:
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source')
-    parser.add_argument('translations', help='JSON {id: texto}')
+    parser.add_argument('translations', help='patch.json ou JSON {id: texto}')
     parser.add_argument('output')
     args = parser.parse_args()
     file = GmsgFile.load(args.source)
-    translations = {int(k): v for k, v in json.loads(Path(args.translations).read_text()).items()}
-    changed = file.translate(translations)
+    data = json.loads(Path(args.translations).read_text(encoding='utf-8'))
+    if 'messages' in data:
+        data = preparar(file, load_patch(args.translations))
+    changed = file.translate({int(k): v for k, v in data.items()})
     result = file.save(args.output)
     print(f'traduzidas: {changed}')
     print(f'validação: {result}')

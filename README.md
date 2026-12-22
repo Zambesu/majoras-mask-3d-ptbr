@@ -1,62 +1,193 @@
-> English version: [README.en.md](README.en.md)
+<div align="center">
 
-# Tradução PT-BR - The Legend of Zelda: Majora's Mask 3D (DekUI)
+# 🌙 Majora's Mask 3D — Edição Amanhecer
 
-Patch de tradução para a versão USA do jogo, aplicável sobre os seus próprios arquivos.
+### Faltam 72 horas. Desta vez, em bom português.
 
-## Conteúdo
-- `patch.json` - traduções por ID de mensagem (mesma contagem e ordem dos segmentos do original).
-- `tools/` - ferramentas usadas para validar e aplicar (mm3d_pack.py, gmsg.py, gmsg_text.py).
+Tradução PT-BR de **The Legend of Zelda: Majora's Mask 3D**, falando a mesma língua
+dos Zeldas oficiais: **Rúpias**, **Grande Fada**, **Fragmento de Coração** e **Gancho**.
 
-## Como aplicar
-1. Extraia `message/us/use.gmsg` dos seus próprios arquivos do jogo.
-2. Rode:
+![Idioma](https://img.shields.io/badge/idioma-PT--BR-2e7d32)
+![Versão do jogo](https://img.shields.io/badge/jogo-3DS%20USA-b71c1c)
+![Python](https://img.shields.io/badge/python-3-3776ab)
+![Licença](https://img.shields.io/badge/ferramentas-MIT-6a1b9a)
+
+[Instalar](#-instalação) · [O que muda](#-o-que-muda-nesta-edição) · [Glossário](docs/glossario.md) · [English](README.en.md)
+
+<img src="docs/screenshots/menu.png" alt="Bomber falando sobre a Grande Fada" width="820">
+
+</div>
+
+---
+
+## 🎭 Sobre esta edição
+
+Esta é a **minha versão** ([@Zambesu](https://github.com/Zambesu)) da tradução, um fork de
+[nebrobeep/majoras-mask-3d-ptbr](https://github.com/nebrobeep/majoras-mask-3d-ptbr).
+O projeto original fez o trabalho pesado: decifrou o formato de texto do jogo, criou
+as ferramentas e traduziu mais de 6.000 mensagens.
+
+Sem esse trabalho, a Edição Amanhecer não existiria. Ela continua a partir dele com um
+foco próprio: **aproximar Termina do vocabulário dos Zeldas oficiais em português** e dar
+mais uma camada de acabamento ao texto nas caixas de diálogo.
+
+## ✨ O que muda nesta edição
+
+- 🗺️ **Mais de 1.900 mensagens** revisadas ou traduzidas.
+- 🏷️ Itens, máscaras, canções e lugares com nomes em português, padronizados no jogo todo.
+- 📜 Novas traduções para nomes de mapa, canções, avisos de tempo restante, a lenda do
+  Carnaval e outras mensagens.
+- 📦 Linhas longas redistribuídas ou reescritas para as caixas de diálogo.
+
+**Correções e melhorias técnicas**
+
+- 🧩 Ajustadas quatro mensagens que o instalador pulava.
+- 🧚 Alinhado o plural do contador de Fadas Perdidas.
+- 🪟 Leitura de acentos pelas ferramentas no Windows.
+- 🛡️ Verificador ampliado para acusar alterações capazes de quebrar o jogo.
+
+### Alguns nomes que mudaram
+
+| Antes | Agora |
+|---|---|
+| Pedaço de Coração | **Fragmento de Coração** |
+| Hookshot | **Gancho** |
+| All-Night Mask | **Máscara da Noite em Claro** |
+| mapa de Clock Town | **mapa da Cidade do Relógio** |
+| Woodfall Temple | **Templo da Cascata do Bosque** |
+
+## 📖 Terminologia
+
+Onde a franquia já tem um nome em português, usamos esse nome, tomando como referência
+o remake de *Ocarina of Time*, *Breath of the Wild* e *Tears of the Kingdom*.
+
+Muita coisa de Majora's Mask ainda **não tem tradução oficial** (lugares, várias máscaras
+e canções). Nesses casos os nomes foram criados no mesmo estilo: *Pico Nevado*,
+*Cascata do Bosque*, *Sonata do Despertar*. Nomes de personagens e criaturas continuam
+no original: Tatl, Skull Kid, Tingle, Goron, Zora.
+
+O [glossário](docs/glossario.md) mostra cada termo e se ele é oficial, derivado ou
+proposta. As referências oficiais foram consultadas em guias de terceiros.
+
+## 📸 No jogo
+
+| | |
+|:---:|:---:|
+| ![Banco da Cidade do Relógio](docs/screenshots/dialogo-npc.png) | ![Aprendiz olhando para o céu](docs/screenshots/dialogo.png) |
+
+<sub>Capturas do projeto original, em trechos cujo texto é o mesmo nesta edição.</sub>
+
+## 🚀 Instalação
+
+Você precisa de **Python 3** e do seu próprio jogo, na **versão USA**. Não há
+dependências para instalar.
+
+1. Extraia o arquivo `message/us/use.gmsg` dos arquivos do seu jogo.
+2. Baixe o projeto:
    ```
-   python3 tools/mm3d_pack.py use.gmsg patch_para_aplicar.json use_ptbr.gmsg
+   git clone https://github.com/Zambesu/majoras-mask-3d-ptbr.git
+   cd majoras-mask-3d-ptbr
    ```
-3. Importe no DekUI (General -> Fan translation).
+3. Rode o instalador e siga as perguntas:
+   ```
+   python install.py
+   ```
 
-## Créditos
-- Tradução PT-BR: produzida neste projeto, com referência de terminologia ao pack
-  "Majora's Mask Recompiled em PtBr" de EduardoA (sem reutilização do texto).
-- The Legend of Zelda: Majora's Mask 3D e personagens: Nintendo.
-
-## Aviso
-Este repositório não distribui a ROM nem os dados completos do jogo. O patch
-contém apenas as traduções, aplicáveis aos arquivos que o usuário já possui.
-
-## Instalador (Windows e Linux)
-
-O instalador é em Python (funciona nos dois sistemas), com interface de terminal:
+Ele gera o `use.ptbr.gmsg` e, se você quiser, já copia para a pasta de mods do emulador.
+Para fazer tudo sem perguntas:
 
 ```
-python install.py
+python install.py --gmsg caminho/use.gmsg --out use.ptbr.gmsg --mods caminho/load/mods
 ```
 
-Ele pede o caminho do seu `use.gmsg`, aplica o patch, valida o arquivo e pode
-instalar o resultado numa pasta de mods do emulador.
+<details>
+<summary><b>Como saber se o meu <code>use.gmsg</code> é o certo?</b></summary>
 
-Opções sem perguntas:
+O SHA-256 do arquivo original deve ser:
 
 ```
-python install.py --gmsg /caminho/use.gmsg --out use.ptbr.gmsg --mods /caminho/load/mods
+ccd7a883b38ac11c785574f3761ca55322aa8dfd64d021fb0dfe2760648fad1b
 ```
 
-## Emuladores
+No Windows: `Get-FileHash use.gmsg`. No Linux: `sha256sum use.gmsg`.
+</details>
 
-- **DekUI 2.0.0+:** use o importador oficial (General -> Fan translation) com o
-  pacote gerado; ele rejeita GMSG modificado solto na pasta de mods.
+## 🎮 Emuladores
+
 - **Citra / Azahar / DekUI 1.x:** LayeredFS em
-  `load/mods/0004000000125500/romfs/message/us/use.gmsg`.
-- Também é possível aplicar o patch na ROM (RomFS) com ferramentas de extração 3DS.
+  `load/mods/0004000000125500/romfs/message/us/use.gmsg` (renomeie o arquivo para `use.gmsg`).
+- **DekUI 2.0.0+:** use o importador oficial (General → Fan translation); ele rejeita
+  GMSG modificado solto na pasta de mods.
+- Também é possível aplicar o arquivo na ROM (RomFS) com ferramentas de extração 3DS.
 
-## Capturas
+## 🛠️ Para quem quer mexer (ou fazer o próprio fork)
 
-![Diálogo](docs/screenshots/dialogo.png)
+```
+patch.json        tradução base (do projeto original, sem alterações)
+traducoes/        correções desta edição, aplicadas por cima em ordem de nome
+termos.json       nomes padronizados em todo o jogo
+docs/glossario.md origem de cada termo
+tools/            codec GMSG, montagem, ajustes e verificador
+tests/            testes dos ajustes automáticos
+```
 
-Mais em `docs/screenshots/` (diálogo, menu, cena e diálogo de NPC).
+**Trocar um nome no jogo inteiro:** edite o `termos.json`. Os artigos e preposições
+ao redor são ajustados junto.
 
-## Licença
+**Corrigir uma fala:** crie ou altere um arquivo em `traducoes/`:
 
-MIT para as ferramentas e o instalador; o texto traduzido é uma tradução de fã
-gratuita com créditos. Veja `LICENSE`.
+```json
+{
+  "22300": ["Novo Jogo"],
+  "1412": {"0": "Ainda falta resgatar"}
+}
+```
+
+Uma lista substitui todos os trechos da mensagem; um objeto troca só os índices indicados.
+
+**Antes de instalar**, coloque o seu `use.gmsg` na raiz do projeto e rode:
+
+```
+python tools/validate_patch.py             # erros e avisos
+python tools/validate_patch.py --id 1412   # uma mensagem, linha a linha
+python tools/validate_patch.py --pendentes # o que ainda está em inglês
+python -m unittest discover tests
+```
+
+Não instale enquanto houver erros. Preserve os códigos binários (`\u0002\u0000` em
+menus e os blocos de singular/plural). Arquivos `*.gmsg` são dados do jogo e **nunca**
+vão para o repositório.
+
+## 🧪 Estado atual
+
+A edição está **em testes**. Vale saber:
+
+- A largura das linhas é estimada com as métricas da fonte Arial, não com a do jogo.
+- Alguns rótulos de mapa e nomes de canções ficaram mais longos que em inglês.
+- Ficam no original os nomes próprios, as interjeições e os créditos.
+- Texto desenhado em imagens não está no `use.gmsg` e não é traduzido.
+
+Viu texto saindo da caixa ou uma frase estranha? Abra uma
+[issue](https://github.com/Zambesu/majoras-mask-3d-ptbr/issues) com uma captura e, se
+souber, o ID da mensagem.
+
+## 🙏 Créditos
+
+- **Base da tradução e ferramentas:**
+  [nebrobeep/majoras-mask-3d-ptbr](https://github.com/nebrobeep/majoras-mask-3d-ptbr),
+  que usou como referência de terminologia o pack *Majora's Mask Recompiled em PtBr*,
+  de EduardoA (sem reutilização do texto).
+- **Edição Amanhecer:** [@Zambesu](https://github.com/Zambesu).
+- *The Legend of Zelda: Majora's Mask 3D* e seus personagens pertencem à Nintendo.
+
+## ⚖️ Aviso e licença
+
+Projeto de fã, gratuito e sem ligação com a Nintendo. Este repositório não distribui a
+ROM nem os dados completos do jogo: apenas traduções, aplicáveis aos arquivos que você
+já possui. Ferramentas e instalador sob licença MIT; veja [LICENSE](LICENSE).
+
+<div align="center">
+
+*"Você encontrou um destino terrível, não é mesmo?"*
+
+</div>

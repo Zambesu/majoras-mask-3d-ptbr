@@ -1,10 +1,26 @@
-# PT-BR Translation - The Legend of Zelda: Majora's Mask 3D (DekUI)
+> Versão em português: [README.md](README.md)
 
-Fan translation patch for the USA version of the game, applied to your own game files.
+# 🌙 Majora's Mask 3D — Dawn Edition (Edição Amanhecer)
+
+Brazilian Portuguese fan translation of *The Legend of Zelda: Majora's Mask 3D* (USA),
+applied to your own game files. This is [@Zambesu](https://github.com/Zambesu)'s fork of
+[nebrobeep/majoras-mask-3d-ptbr](https://github.com/nebrobeep/majoras-mask-3d-ptbr),
+which built the tooling and the base translation.
+
+## What is different
+- Terminology follows official PT-BR Zelda names where they exist; Majora-only names
+  without an official translation follow the same style (see the [glossary](docs/glossario.md)).
+- More than 1,900 messages revised or newly translated.
+- Over-wide dialogue lines fixed (width is estimated, and the edition is still being tested).
+- Fixed four messages the installer skipped, a misaligned plural and UTF-8 reading on Windows.
+- A validator that reports changes able to break the game.
 
 ## Contents
-- `patch.json` - translations keyed by message ID (same segment count and order as the original).
-- `tools/` - GMSG codec and patcher used to validate/apply.
+- `patch.json` - base translations keyed by message ID (same segment count and order as the original).
+- `traducoes/` - fixes layered on top of `patch.json`.
+- `termos.json` - item, mask, song and place names enforced across the whole game.
+- `docs/glossario.md` - glossary (Portuguese).
+- `tools/` - GMSG codec, patcher and validator (`python tools/validate_patch.py`, needs your `use.gmsg` in the project root).
 - `install.py` - cross-platform (Windows/Linux) terminal installer.
 
 ## Usage
@@ -24,8 +40,9 @@ python install.py --gmsg /path/use.gmsg --out use.ptbr.gmsg --mods /path/load/mo
 - ROM patching also works with 3DS RomFS tools.
 
 ## Credits
-- PT-BR translation produced in this project, with terminology reference to
-  "Majora's Mask Recompiled em PtBr" by EduardoA (no text reused).
+- Base translation and tools: [nebrobeep](https://github.com/nebrobeep/majoras-mask-3d-ptbr),
+  with terminology reference to "Majora's Mask Recompiled em PtBr" by EduardoA (no text reused).
+- Dawn Edition: [@Zambesu](https://github.com/Zambesu).
 - The Legend of Zelda: Majora's Mask 3D and its characters: Nintendo.
 
 ## Legal

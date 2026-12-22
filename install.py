@@ -7,7 +7,6 @@ resultado numa pasta de mods (LayeredFS) de um emulador compatível.
 from __future__ import annotations
 
 import argparse
-import json
 import shutil
 import sys
 from pathlib import Path
@@ -46,14 +45,14 @@ def main() -> int:
     args = parser.parse_args()
 
     print(BANNER)
-    patch = json.loads((ROOT / 'patch.json').read_text(encoding='utf-8'))
-    messages = {int(k): v for k, v in patch['messages'].items()}
-    print(f'Patch: {len(messages)} mensagens ({patch.get("game", "MM3D")})')
+    patch = mm3d_pack.load_patch(ROOT / 'patch.json')
+    print(f'Patch: {len(patch["messages"])} mensagens ({patch.get("game", "MM3D")})')
 
     gmsg = Path(args.gmsg) if args.gmsg else ask_path('Caminho do use.gmsg do seu jogo: ')
     out = Path(args.out) if args.out else gmsg.with_name('use.ptbr.gmsg')
 
     file = mm3d_pack.GmsgFile.load(gmsg)
+    messages = mm3d_pack.preparar(file, patch)
     valid = {}
     for message_id, segments in messages.items():
         entry = file.message(message_id)
@@ -66,6 +65,9 @@ def main() -> int:
         if len(segments) == count:
             valid[message_id] = segments
 
+    skipped = sorted(messages.keys() - valid.keys())
+    if skipped:
+        print(f'AVISO: {len(skipped)} mensagens ignoradas (incompatíveis): {skipped[:10]}')
     changed = file.translate(valid)
     result = file.save(out)
     print(f'OK: {len(changed)} mensagens traduzidas -> {out}')
