@@ -35,12 +35,12 @@ Some wordplay does not survive a literal translation, so those lines were adapte
 
 | Original | This edition |
 |---|---|
-| *"But then the kid woke up. Get it? Kid napping?"* | "O ladrão até pediu resgate... pra família aceitar de volta!" |
+| *"But then the kid woke up. Get it? Kid napping?"* | "O sequestrador até pagou resgate... pra devolver o garoto pra família!" |
 | *"The early Scrub gets the nut!"* | "Scrub que cedo madruga pega a noz!" |
 | *"Nevah seen 'im b'foah in me life."* | "Nunca vi mais gordo na vida." |
 
 The first one plays on *kidnapping* and *kid napping*, so it got a new joke: the
-kidnapper asks for ransom so the family will take the kid back. The second one borrows a
+kidnapper is the one who pays ransom, just to give the kid back. The second one borrows a
 well-known Brazilian proverb, and the third uses an everyday Brazilian expression.
 
 ## Screenshots

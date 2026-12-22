@@ -56,7 +56,7 @@ para continuar fazendo sentido em português:
 
 | No original | Nesta edição |
 |---|---|
-| *"But then the kid woke up. Get it? Kid napping?"* | "O ladrão até pediu resgate... pra família aceitar de volta!" |
+| *"But then the kid woke up. Get it? Kid napping?"* | "O sequestrador até pagou resgate... pra devolver o garoto pra família!" |
 | *"The early Scrub gets the nut!"* | "Scrub que cedo madruga pega a noz!" |
 | *"Nevah seen 'im b'foah in me life."* | "Nunca vi mais gordo na vida." |
 
