@@ -1,6 +1,8 @@
 # Glossário PT-BR
 
-Termos aprovados. As correções de texto ficam em [`traducoes/`](../traducoes) e são aplicadas por cima do `patch.json`.
+Termos aprovados. As correções ficam em [`traducoes/`](../traducoes) e são aplicadas
+por cima do `patch.json`; as de `pos-ajustes/` entram depois dos termos e das quebras
+automáticas.
 
 ## Regras
 - Nomes de personagens ficam no original (Anju, Kafei, Skull Kid, Tingle, Tatl, Tael, Romani, Cremia, Mikau, Lulu, Darmani…).

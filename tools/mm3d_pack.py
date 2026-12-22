@@ -36,7 +36,8 @@ def load_patch(path: str | Path) -> dict:
     """patch.json com as correções de traducoes/*.json (em ordem de nome) por cima.
 
     Cada correção é `"id": [todos os trechos]` ou `"id": {"índice": "trecho"}`.
-    A tabela de nomes em termos.json vem junto, na chave 'termos'.
+    Correções em traducoes/pos-ajustes/*.json são aplicadas depois dos termos e
+    das quebras automáticas. A tabela de nomes em termos.json vem na chave 'termos'.
     """
     path = Path(path)
     patch = json.loads(path.read_text(encoding='utf-8'))
@@ -57,6 +58,10 @@ def load_patch(path: str | Path) -> dict:
                     raise ValueError(f'{extra.name}: {key} não tem o trecho {index}')
                 segments[int(index)] = text
             messages[key] = segments
+    patch['pos_ajustes'] = [
+        json.loads(extra.read_text(encoding='utf-8'), object_pairs_hook=_sem_repetidos)
+        for extra in sorted((path.parent / 'traducoes' / 'pos-ajustes').glob('*.json'))
+    ]
     return patch
 
 
@@ -76,6 +81,17 @@ def preparar(arquivo: 'GmsgFile', patch: dict, limite: float = 17.0) -> dict[int
             continue
         mensagens[numero] = ajustes.reajustar(tokens, originais, termos.aplicar(segmentos),
                                               ajustes.limite_da_mensagem(numero, limite))
+    for correcao in patch.get('pos_ajustes', []):
+        for chave, mudancas in correcao.items():
+            numero = int(chave)
+            if numero not in mensagens:
+                raise ValueError(f'correção pós-ajustes para mensagem ausente: {numero}')
+            segmentos = mensagens[numero]
+            for indice, texto in mudancas.items():
+                posicao = int(indice)
+                if not 0 <= posicao < len(segmentos):
+                    raise ValueError(f'{numero}: não tem o trecho {indice}')
+                segmentos[posicao] = texto
     return mensagens
 
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.2.1 (2026-12-22)
+- Segunda revisão da tradução contra o inglês, em 1.615 mensagens: sentido, naturalidade, gramática, piadas e consistência de nomes.
+- Intro: a lenda agora é "guardada com carinho pela Família Real" e o herói "fugiu em silêncio".
+- Correções de revisão podem ser aplicadas depois dos ajustes automáticos, em `traducoes/pos-ajustes/`.
+
 ## v0.2.0 (2026-12-22)
 - Instalador com janela: `Instalar.bat` no Windows, `python3 instalador.py` no Linux e macOS.
 

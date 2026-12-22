@@ -159,6 +159,7 @@ jogo salvo nas estátuas), continuam em inglês enquanto a função estiver ativ
 ```
 patch.json        tradução base (do projeto original, sem alterações)
 traducoes/        correções desta edição, aplicadas por cima em ordem de nome
+  pos-ajustes/    correções aplicadas depois dos ajustes de termos e quebras
 termos.json       nomes padronizados em todo o jogo
 docs/glossario.md origem de cada termo
 tools/            codec GMSG, montagem, ajustes e verificador

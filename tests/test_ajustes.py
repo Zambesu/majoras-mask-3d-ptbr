@@ -1,10 +1,15 @@
 """python -m unittest discover tests"""
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'tools'))
 import ajustes  # noqa: E402
+import mm3d_pack  # noqa: E402
+import gmsg_text  # noqa: E402
 from gmsg_text import Token  # noqa: E402
 
 TERMOS = ajustes.Termos([
@@ -51,6 +56,31 @@ class TestAjustes(unittest.TestCase):
         segmentos = ['\x02\x00uma opção comprida demais para caber na linha', 'Não']
         tokens = montar(0x2f, segmentos[0], 1, segmentos[1], 0)
         self.assertEqual(ajustes.reajustar(tokens, ['a', 'b'], segmentos), segmentos)
+
+    def test_pos_ajustes_aplicados_depois_da_preparacao(self):
+        with tempfile.TemporaryDirectory() as temporario:
+            raiz = Path(temporario)
+            traducoes = raiz / 'traducoes'
+            pos_ajustes = traducoes / 'pos-ajustes'
+            pos_ajustes.mkdir(parents=True)
+            (raiz / 'patch.json').write_text(
+                json.dumps({'messages': {'1': ['base']}}), encoding='utf-8')
+            (raiz / 'termos.json').write_text('[]', encoding='utf-8')
+            (traducoes / '01-base.json').write_text(
+                json.dumps({'1': {'0': 'intermediário'}}), encoding='utf-8')
+            (pos_ajustes / '01-final.json').write_text(
+                json.dumps({'1': {
+                    '0': 'frase final muito comprida que não deve ser redistribuída'
+                }}), encoding='utf-8')
+
+            patch = mm3d_pack.load_patch(raiz / 'patch.json')
+            tokens = montar('x' * 10, 1, 'y', 0)
+            entrada = SimpleNamespace(message_id=1, payload=gmsg_text.encode(tokens))
+            arquivo = SimpleNamespace(archive=SimpleNamespace(entries=[entrada]))
+            resultado = mm3d_pack.preparar(arquivo, patch)
+
+        self.assertEqual(resultado[1][0],
+                         'frase final muito comprida que não deve ser redistribuída')
 
 
 if __name__ == '__main__':

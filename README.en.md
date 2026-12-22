@@ -51,6 +51,7 @@ well-known Brazilian proverb, and the third uses an everyday Brazilian expressio
 ## Contents
 - `patch.json` - base translations keyed by message ID (same segment count and order as the original).
 - `traducoes/` - fixes layered on top of `patch.json`.
+- `traducoes/pos-ajustes/` - fixes applied after terminology and automatic line-break adjustments.
 - `termos.json` - item, mask, song and place names enforced across the whole game.
 - `docs/` - glossary, style guide (both in Portuguese) and screenshots.
 - `tools/` - GMSG codec, patcher and validator (`python tools/validate_patch.py`, needs your `use.gmsg` in the project root).

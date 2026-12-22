@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Valida patch.json + traducoes/*.json contra o use.gmsg original antes de instalar.
+"""Valida patch.json e as camadas em traducoes/ contra o use.gmsg original.
 
 ERROS (código de saída 1): contagem de trechos, códigos binários alterados,
 plural desalinhado, caractere sem suporte, linha larga demais e falha na
