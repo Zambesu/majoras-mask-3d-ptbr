@@ -3,31 +3,56 @@
 # 🌙 Majora's Mask 3D — Dawn Edition (Edição Amanhecer)
 
 Brazilian Portuguese fan translation of *The Legend of Zelda: Majora's Mask 3D* (USA),
-applied to your own game files. This is [@Zambesu](https://github.com/Zambesu)'s fork of
+using the same terms as the official Zelda games. It is applied to your own game files.
+
+<img src="docs/screenshots/skullkid.png" alt="Skull Kid asking, in Portuguese: why the sad face?" width="820">
+
+## About this edition
+This is [@Zambesu](https://github.com/Zambesu)'s fork of
 [nebrobeep/majoras-mask-3d-ptbr](https://github.com/nebrobeep/majoras-mask-3d-ptbr).
 The original project did the heavy lifting: it worked out the game's text format, built
 the tools and translated more than 6,000 messages.
 
 The Dawn Edition would not exist without that work. It builds on it with its own focus:
 **bringing Termina closer to the vocabulary of the official Portuguese Zelda games** and
-giving the dialogue text an extra layer of polish.
+adapting the dialogue so it sounds natural, without losing the humor or each character's
+personality.
 
 ## What this edition changes
-- Terminology follows official PT-BR Zelda names where they exist; Majora-only names
-  without an official translation follow the same style (see the [glossary](docs/glossario.md)).
 - More than 2,600 messages revised or newly translated.
 - Dialogue adapted from the English script, with a distinct way of speaking for each
   character and recreated puns (see the [style guide](docs/guia-de-estilo.md), in Portuguese).
+- Item, mask, song and place names in Portuguese across the whole game, including menu
+  descriptions (see the [glossary](docs/glossario.md)). Where no official translation
+  exists, names follow the same style.
 - Long dialogue lines rearranged or rewritten (width is estimated, and the edition is still being tested).
 - Adjusted four messages the installer skipped, aligned the Stray Fairy counter plural
   and fixed UTF-8 reading on Windows.
 - An expanded validator that reports changes able to break the game.
 
+### Puns and expressions
+Some wordplay does not survive a literal translation, so those lines were adapted:
+
+| Original | This edition |
+|---|---|
+| *"But then the kid woke up. Get it? Kid napping?"* | "O ladrão até pediu resgate... pra família aceitar de volta!" |
+| *"The early Scrub gets the nut!"* | "Scrub que cedo madruga pega a noz!" |
+| *"Nevah seen 'im b'foah in me life."* | "Nunca vi mais gordo na vida." |
+
+The first one plays on *kidnapping* and *kid napping*, so it got a new joke: the
+kidnapper asks for ransom so the family will take the kid back. The second one borrows a
+well-known Brazilian proverb, and the third uses an everyday Brazilian expression.
+
+## Screenshots
+| | |
+|:---:|:---:|
+| ![Tatl offering to lend a hand](docs/screenshots/tatl.png) | ![Carpenter's apprentice refusing to leave](docs/screenshots/dialogo-npc.png) |
+
 ## Contents
 - `patch.json` - base translations keyed by message ID (same segment count and order as the original).
 - `traducoes/` - fixes layered on top of `patch.json`.
 - `termos.json` - item, mask, song and place names enforced across the whole game.
-- `docs/glossario.md` - glossary (Portuguese).
+- `docs/` - glossary, style guide (both in Portuguese) and screenshots.
 - `tools/` - GMSG codec, patcher and validator (`python tools/validate_patch.py`, needs your `use.gmsg` in the project root).
 - `install.py` - cross-platform (Windows/Linux) terminal installer.
 

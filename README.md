@@ -4,8 +4,7 @@
 
 ### Faltam 72 horas. Desta vez, em bom português.
 
-Tradução PT-BR de **The Legend of Zelda: Majora's Mask 3D**, falando a mesma língua
-dos Zeldas oficiais: **Rúpias**, **Grande Fada**, **Fragmento de Coração** e **Gancho**.
+Tradução PT-BR de **The Legend of Zelda: Majora's Mask 3D**, utilizando os mesmos termos dos Zeldas oficiais.
 
 ![Idioma](https://img.shields.io/badge/idioma-PT--BR-2e7d32)
 ![Versão do jogo](https://img.shields.io/badge/jogo-3DS%20USA-b71c1c)
@@ -14,7 +13,7 @@ dos Zeldas oficiais: **Rúpias**, **Grande Fada**, **Fragmento de Coração** e 
 
 [Instalar](#-instalação) · [O que muda](#-o-que-muda-nesta-edição) · [Glossário](docs/glossario.md) · [English](README.en.md)
 
-<img src="docs/screenshots/menu.png" alt="Bomber falando sobre a Grande Fada" width="820">
+<img src="docs/screenshots/skullkid.png" alt="Skull Kid dizendo: Por que essa cara triste?" width="820">
 
 </div>
 
@@ -28,15 +27,17 @@ O projeto original fez o trabalho pesado: decifrou o formato de texto do jogo, c
 as ferramentas e traduziu mais de 6.000 mensagens.
 
 Sem esse trabalho, a Edição Amanhecer não existiria. Ela continua a partir dele com um
-foco próprio: **aproximar Termina do vocabulário dos Zeldas oficiais em português** e dar
-mais uma camada de acabamento ao texto nas caixas de diálogo.
+foco próprio: **aproximar Termina do vocabulário dos Zeldas oficiais em português** e
+adaptar os diálogos para que soem naturais, sem perder o humor e o jeito de cada
+personagem.
 
 ## ✨ O que muda nesta edição
 
 - 🗺️ **Mais de 2.600 mensagens** revisadas ou traduzidas.
 - 🎭 Diálogos adaptados a partir do inglês, cada personagem com seu próprio jeito de
   falar e trocadilhos recriados em português (veja o [guia de estilo](docs/guia-de-estilo.md)).
-- 🏷️ Itens, máscaras, canções e lugares com nomes em português, padronizados no jogo todo.
+- 🏷️ Itens, máscaras, canções e lugares com nomes em português, padronizados no jogo todo,
+  inclusive nas descrições do menu.
 - 📜 Novas traduções para nomes de mapa, canções, avisos de tempo restante, a lenda do
   Carnaval e outras mensagens.
 - 📦 Linhas longas redistribuídas ou reescritas para as caixas de diálogo.
@@ -48,6 +49,20 @@ mais uma camada de acabamento ao texto nas caixas de diálogo.
 - 🪟 Leitura de acentos pelas ferramentas no Windows.
 - 🛡️ Verificador ampliado para acusar alterações capazes de quebrar o jogo.
 
+### Piadas e expressões
+
+Alguns trocadilhos não sobrevivem à tradução literal. Nesses casos, a fala foi adaptada
+para continuar fazendo sentido em português:
+
+| No original | Nesta edição |
+|---|---|
+| *"But then the kid woke up. Get it? Kid napping?"* | "O ladrão até pediu resgate... pra família aceitar de volta!" |
+| *"The early Scrub gets the nut!"* | "Scrub que cedo madruga pega a noz!" |
+| *"Nevah seen 'im b'foah in me life."* | "Nunca vi mais gordo na vida." |
+
+A primeira brinca com *kidnapping* (sequestro) e *kid napping* (criança cochilando),
+por isso ganhou uma piada nova. A segunda aproveita um ditado que a gente já conhece.
+
 ### Alguns nomes que mudaram
 
 | Antes | Agora |
@@ -57,6 +72,10 @@ mais uma camada de acabamento ao texto nas caixas de diálogo.
 | All-Night Mask | **Máscara da Noite em Claro** |
 | mapa de Clock Town | **mapa da Cidade do Relógio** |
 | Woodfall Temple | **Templo da Cascata do Bosque** |
+
+As descrições dos itens também foram reescritas onde preciso. A do Capuz de Coelho, por
+exemplo: *"Esta máscara de vigor selvagem aguça os sentidos. Deixa você veloz como lebre
+e bem fofo!"*
 
 ## 📖 Terminologia
 
@@ -75,9 +94,7 @@ proposta. As referências oficiais foram consultadas em guias de terceiros.
 
 | | |
 |:---:|:---:|
-| ![Banco da Cidade do Relógio](docs/screenshots/dialogo-npc.png) | ![Aprendiz olhando para o céu](docs/screenshots/dialogo.png) |
-
-<sub>Capturas do projeto original, em trechos cujo texto é o mesmo nesta edição.</sub>
+| ![Tatl: Me leva junto que eu te dou uma mãozinha](docs/screenshots/tatl.png) | ![Aprendiz carpinteiro: Daqui eu não saio](docs/screenshots/dialogo-npc.png) |
 
 ## 🚀 Instalação
 
