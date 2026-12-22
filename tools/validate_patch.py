@@ -21,7 +21,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gmsg_text  # noqa: E402
 import mm3d_pack  # noqa: E402
-from ajustes import RESERVA, diagramar, largura, separar, visivel  # noqa: E402
+from ajustes import (DESCRICOES, RESERVA, diagramar, largura,  # noqa: E402
+                     limite_da_mensagem, separar, visivel)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -127,12 +128,15 @@ def validar(patch: dict, arquivo: mm3d_pack.GmsgFile, limite: float):
         antes = diagramar(tokens, originais)
         depois = diagramar(tokens, novos)
         maior_original = max(map(largura, antes))
+        maximo = limite_da_mensagem(numero, limite)
+        # descrições não têm folga: a caixa é estreita
+        folga = 0 if numero in DESCRICOES else 1
         for linha in depois:
             medida = largura(linha)
             texto = f'{medida:.1f} em: {legivel(linha.rstrip(" "))}'
-            if medida > max(limite + 1, maior_original):
+            if medida > max(maximo + folga, maior_original):
                 problemas['largura'].append((numero, texto))
-            elif medida > max(limite, maior_original):
+            elif medida > max(maximo, maior_original):
                 problemas['limite'].append((numero, texto))
         if len(antes) == 1 and len(depois) == 1 and maior_original < 8:
             medida = largura(depois[0])

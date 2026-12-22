@@ -42,6 +42,11 @@ class TestAjustes(unittest.TestCase):
         troca_de_cor = montar(original[0], 0x3a, 1, original[1], 0)
         self.assertEqual(ajustes.reajustar(troca_de_cor, original, novo), novo)
 
+    def test_descricao_de_item_usa_caixa_mais_estreita(self):
+        linha = 'A espada confiável que você conhece.'
+        self.assertGreater(ajustes.largura(linha), ajustes.limite_da_mensagem(6020))
+        self.assertLess(ajustes.largura(linha), ajustes.limite_da_mensagem(1563) + 0.5)
+
     def test_menu_de_escolha_nao_e_reorganizado(self):
         segmentos = ['\x02\x00uma opção comprida demais para caber na linha', 'Não']
         tokens = montar(0x2f, segmentos[0], 1, segmentos[1], 0)

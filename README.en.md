@@ -15,7 +15,9 @@ giving the dialogue text an extra layer of polish.
 ## What this edition changes
 - Terminology follows official PT-BR Zelda names where they exist; Majora-only names
   without an official translation follow the same style (see the [glossary](docs/glossario.md)).
-- More than 1,900 messages revised or newly translated.
+- More than 2,600 messages revised or newly translated.
+- Dialogue adapted from the English script, with a distinct way of speaking for each
+  character and recreated puns (see the [style guide](docs/guia-de-estilo.md), in Portuguese).
 - Long dialogue lines rearranged or rewritten (width is estimated, and the edition is still being tested).
 - Adjusted four messages the installer skipped, aligned the Stray Fairy counter plural
   and fixed UTF-8 reading on Windows.

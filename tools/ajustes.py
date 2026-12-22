@@ -103,6 +103,15 @@ def largura(linha: str) -> float:
     return total
 
 
+# Descrições do menu de itens: o ícone ocupa parte da caixa, que fica mais estreita.
+DESCRICOES = range(5888, 6070)
+LIMITE_DESCRICAO = 16.0
+
+
+def limite_da_mensagem(numero: int, limite: float = 17.0) -> float:
+    return min(limite, LIMITE_DESCRICAO) if numero in DESCRICOES else limite
+
+
 def traduzir_plural(segmento: str) -> str:
     prefixo, _, plural = separar(segmento)
     if not plural:

@@ -74,7 +74,8 @@ def preparar(arquivo: 'GmsgFile', patch: dict, limite: float = 17.0) -> dict[int
         originais = [t.value for t in tokens if t.kind == 'text']
         if len(originais) != len(segmentos):
             continue
-        mensagens[numero] = ajustes.reajustar(tokens, originais, termos.aplicar(segmentos), limite)
+        mensagens[numero] = ajustes.reajustar(tokens, originais, termos.aplicar(segmentos),
+                                              ajustes.limite_da_mensagem(numero, limite))
     return mensagens
 
 
