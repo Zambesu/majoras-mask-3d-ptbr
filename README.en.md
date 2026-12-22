@@ -4,16 +4,22 @@
 
 Brazilian Portuguese fan translation of *The Legend of Zelda: Majora's Mask 3D* (USA),
 applied to your own game files. This is [@Zambesu](https://github.com/Zambesu)'s fork of
-[nebrobeep/majoras-mask-3d-ptbr](https://github.com/nebrobeep/majoras-mask-3d-ptbr),
-which built the tooling and the base translation.
+[nebrobeep/majoras-mask-3d-ptbr](https://github.com/nebrobeep/majoras-mask-3d-ptbr).
+The original project did the heavy lifting: it worked out the game's text format, built
+the tools and translated more than 6,000 messages.
 
-## What is different
+The Dawn Edition would not exist without that work. It builds on it with its own focus:
+**bringing Termina closer to the vocabulary of the official Portuguese Zelda games** and
+giving the dialogue text an extra layer of polish.
+
+## What this edition changes
 - Terminology follows official PT-BR Zelda names where they exist; Majora-only names
   without an official translation follow the same style (see the [glossary](docs/glossario.md)).
 - More than 1,900 messages revised or newly translated.
-- Over-wide dialogue lines fixed (width is estimated, and the edition is still being tested).
-- Fixed four messages the installer skipped, a misaligned plural and UTF-8 reading on Windows.
-- A validator that reports changes able to break the game.
+- Long dialogue lines rearranged or rewritten (width is estimated, and the edition is still being tested).
+- Adjusted four messages the installer skipped, aligned the Stray Fairy counter plural
+  and fixed UTF-8 reading on Windows.
+- An expanded validator that reports changes able to break the game.
 
 ## Contents
 - `patch.json` - base translations keyed by message ID (same segment count and order as the original).
