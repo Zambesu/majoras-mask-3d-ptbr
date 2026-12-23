@@ -13,7 +13,7 @@ Tradução PT-BR de **The Legend of Zelda: Majora's Mask 3D**, utilizando os mes
 
 [Instalar](#-instalação) · [O que muda](#-o-que-muda-nesta-edição) · [Glossário](docs/glossario.md) · [English](README.en.md)
 
-<img src="docs/screenshots/skullkid.png" alt="Skull Kid dizendo: Por que essa cara triste?" width="820">
+<img src="docs/screenshots/01_tela_de_inicio.png" alt="Tela inicial" width="820">
 
 </div>
 
@@ -41,6 +41,7 @@ personagem.
 - 📜 Novas traduções para nomes de mapa, canções, avisos de tempo restante, a lenda do
   Carnaval e outras mensagens.
 - 📦 Linhas longas redistribuídas ou reescritas para as caixas de diálogo.
+- 🖼️ Pacote opcional de texturas traduzidas em HD, com elementos visuais da interface em português brasileiro.
 
 **Correções e melhorias técnicas**
 
@@ -48,6 +49,33 @@ personagem.
 - 🧚 Alinhado o plural do contador de Fadas Perdidas.
 - 🪟 Leitura de acentos pelas ferramentas no Windows.
 - 🛡️ Verificador ampliado para acusar alterações capazes de quebrar o jogo.
+
+## 📖 Terminologia
+
+Onde a franquia já tem um nome em português, usamos esse nome, tomando como referência
+o remake de *Ocarina of Time*, *Breath of the Wild* e *Tears of the Kingdom*.
+
+Muita coisa de Majora's Mask ainda **não tem tradução oficial** (lugares, várias máscaras
+e canções). Nesses casos os nomes foram criados no mesmo estilo: *Pico Nevado*,
+*Cascata do Bosque*, *Sonata do Despertar*. Nomes de personagens e criaturas continuam
+no original: Tatl, Skull Kid, Tingle, Goron, Zora.
+
+O [glossário](docs/glossario.md) mostra cada termo e se ele é oficial, derivado ou
+proposta. As referências oficiais foram consultadas em guias de terceiros.
+
+### Alguns nomes que mudaram
+
+| Antes | Agora |
+|---|---|
+| Piece of Heart | **Fragmento de Coração** |
+| Hookshot | **Gancho** |
+| All-Night Mask | **Máscara da Noite em Claro** |
+| mapa de Clock Town | **mapa da Cidade do Relógio** |
+| Woodfall Temple | **Templo da Cascata do Bosque** |
+
+As descrições dos itens também foram reescritas onde preciso. A do Capuz de Coelho, por
+exemplo: *"Esta máscara de vigor selvagem aguça os sentidos. Deixa você veloz como lebre
+e bem fofo!"*
 
 ### Piadas e expressões
 
@@ -63,38 +91,12 @@ para continuar fazendo sentido em português:
 A primeira brinca com *kidnapping* (sequestro) e *kid napping* (criança cochilando),
 por isso ganhou uma piada nova. A segunda aproveita um ditado que a gente já conhece.
 
-### Alguns nomes que mudaram
-
-| Antes | Agora |
-|---|---|
-| Pedaço de Coração | **Fragmento de Coração** |
-| Hookshot | **Gancho** |
-| All-Night Mask | **Máscara da Noite em Claro** |
-| mapa de Clock Town | **mapa da Cidade do Relógio** |
-| Woodfall Temple | **Templo da Cascata do Bosque** |
-
-As descrições dos itens também foram reescritas onde preciso. A do Capuz de Coelho, por
-exemplo: *"Esta máscara de vigor selvagem aguça os sentidos. Deixa você veloz como lebre
-e bem fofo!"*
-
-## 📖 Terminologia
-
-Onde a franquia já tem um nome em português, usamos esse nome, tomando como referência
-o remake de *Ocarina of Time*, *Breath of the Wild* e *Tears of the Kingdom*.
-
-Muita coisa de Majora's Mask ainda **não tem tradução oficial** (lugares, várias máscaras
-e canções). Nesses casos os nomes foram criados no mesmo estilo: *Pico Nevado*,
-*Cascata do Bosque*, *Sonata do Despertar*. Nomes de personagens e criaturas continuam
-no original: Tatl, Skull Kid, Tingle, Goron, Zora.
-
-O [glossário](docs/glossario.md) mostra cada termo e se ele é oficial, derivado ou
-proposta. As referências oficiais foram consultadas em guias de terceiros.
-
 ## 📸 No jogo
 
 | | |
 |:---:|:---:|
-| ![Tatl: Me leva junto que eu te dou uma mãozinha](docs/screenshots/tatl.png) | ![Aprendiz carpinteiro: Daqui eu não saio](docs/screenshots/dialogo-npc.png) |
+| ![Tela de seleção de save](docs/screenshots/selecao_de_save.png) | ![Skull Kid: Buá buá](docs/screenshots/skullkid.png) |
+![Tatl: Dá pra parar de encarar](docs/screenshots/tatl.png) | ![Espada Kokiri](docs/screenshots/espada_kokiri.png) |
 
 ## 🚀 Instalação
 
@@ -154,6 +156,26 @@ janela confere isso sozinho.
 No DekUI 2.0, as mensagens de funções dele, como *Classic Saving* (inclusive o aviso de
 jogo salvo nas estátuas), continuam em inglês enquanto a função estiver ativada.
 
+### 🖼️ Texturas traduzidas
+
+Além da tradução textual, você pode instalar o pacote de texturas, que traduz elementos visuais da interface do jogo.
+
+1. Baixe o arquivo `texturas-pt-br.zip` nos Assets da release.
+2. Extraia o conteúdo do ZIP, preservando a estrutura de pastas.
+3. Instale as texturas seguindo as instruções para seu emulador:
+
+**Citra / Azahar**
+- Abra as configurações gráficas e habilite `Use Custom Textures`.
+- Na lista de jogos, clique com o botão direito em Majora's Mask 3D e selecione `Open Custom Texture Location`.
+- Copie o conteúdo da pasta `0004000000125500` do pacote para a pasta aberta.
+
+**DekUI**
+- Pressione F1 e acesse `Graphics → Open texture folder`.
+- Coloque a pasta `0004000000125500` do pacote dentro da pasta `textures` aberta.
+- Habilite `Use custom textures` e reinicie o jogo.
+
+O pacote é compatível com a versão USA do jogo. As texturas são instaladas separadamente da tradução textual.
+
 ## 🛠️ Para quem quer mexer (ou fazer o próprio fork)
 
 ```
@@ -197,10 +219,11 @@ vão para o repositório.
 
 A edição está **em testes**. Vale saber:
 
-- A largura das linhas é estimada com as métricas da fonte Arial, não com a do jogo.
-- Alguns rótulos de mapa e nomes de canções ficaram mais longos que em inglês.
+- Textos 99% traduzidos
+- Cerca de 90% dos elementos das texturas foram traduzidos e ainda passam por revisão.
+- Os textos incorporados às imagens são traduzidos pelo pacote de texturas, não pelo arquivo use.gmsg.
 - Ficam no original os nomes próprios, as interjeições e os créditos.
-- Texto desenhado em imagens não está no `use.gmsg` e não é traduzido.
+
 
 Viu texto saindo da caixa ou uma frase estranha? Abra uma
 [issue](https://github.com/Zambesu/majoras-mask-3d-ptbr/issues) com uma captura e, se
