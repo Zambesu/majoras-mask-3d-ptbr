@@ -1,5 +1,19 @@
 # Changelog
 
+
+## v0.3.4 (2026-12-25)
+- Correção na mensagem 1853
+
+## v0.3.1 (2026-12-24)
+- Correção nos deslocamentos dos offsets de comandos que faziam com que algumas mensagens não acionassem a continuação correta de diálogos e eventos.
+- Ajustados os comandos de controle em mensagens traduzidas para preservar o fluxo original.
+- Corrigido o bug ao receber a máscara de Kamaro
+- Corrigido o diálogo da caixa de correio de Kafei, incluindo a exibição de “Ka-ching!” após o depósito da carta.
+- Revisados 34 eventos adicionais, com ajustes em 48 segmentos de texto.
+
+## v0.3.0 (2026-12-23)
+- Pacote opcional de Texturas em HD com interface traduzida ao PT-BR
+
 ## v0.2.1 (2026-12-22)
 - Segunda revisão da tradução contra o inglês, em 1.615 mensagens: sentido, naturalidade, gramática, piadas e consistência de nomes.
 - Intro: a lenda agora é "guardada com carinho pela Família Real" e o herói "fugiu em silêncio".
