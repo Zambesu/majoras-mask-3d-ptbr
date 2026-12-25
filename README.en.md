@@ -32,7 +32,7 @@ and adapting the dialogue so it sounds natural while preserving each character's
 
 ## ✨ What changes in this edition
 
-- 🗺️ **More than 2,600 messages** revised or translated.
+- 🗺️ **More than 6.000 messages** revised or translated.
 - 🎭 Dialogue adapted from the English version, giving each character their own way of speaking
   and recreating wordplay in Portuguese (see the [style guide](docs/guia-de-estilo.md)).
 - 🏷️ Items, masks, songs, and locations have Portuguese names, standardized throughout the game,

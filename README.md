@@ -33,7 +33,7 @@ personagem.
 
 ## ✨ O que muda nesta edição
 
-- 🗺️ **Mais de 2.600 mensagens** revisadas ou traduzidas.
+- 🗺️ **Mais de 6.000 mensagens** revisadas ou traduzidas.
 - 🎭 Diálogos adaptados a partir do inglês, cada personagem com seu próprio jeito de
   falar e trocadilhos recriados em português (veja o [guia de estilo](docs/guia-de-estilo.md)).
 - 🏷️ Itens, máscaras, canções e lugares com nomes em português, padronizados no jogo todo,
