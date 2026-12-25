@@ -42,6 +42,7 @@ personagem.
   Carnaval e outras mensagens.
 - 📦 Linhas longas redistribuídas ou reescritas para as caixas de diálogo.
 - 🖼️ Pacote opcional de texturas traduzidas em HD, com elementos visuais da interface em português brasileiro.
+- 🎮 Usuários relataram que a tradução funciona no próprio 3DS utilizando Luma3DS.
 
 **Correções e melhorias técnicas**
 
@@ -155,6 +156,33 @@ janela confere isso sozinho.
 
 No DekUI 2.0, as mensagens de funções dele, como *Classic Saving* (inclusive o aviso de
 jogo salvo nas estátuas), continuam em inglês enquanto a função estiver ativada.
+
+## 🎮 Nintendo 3DS
+
+A tradução pode ser instalada diretamente no console utilizando o LayeredFS do Luma3DS, sem modificar os arquivos originais do jogo. Você pode extrair o arquivo `use.gmsg` diretamente do seu Nintendo 3DS utilizando o GodMode9. O arquivo está localizado em `romfs/message/us/use.gmsg` dentro dos dados do jogo. Consulte o [guia do GodMode9](https://www.gamebrew.org/index.php?title=GodMode9_3DS) para instruções de extração.
+
+### Pré-requisitos
+
+- Nintendo 3DS com CFW Luma3DS instalado.
+- Majora's Mask 3D na versão USA.
+- Pasta `Traducao-Amanhecer` gerada pelo instalador.
+
+### Instalação
+
+1. Desligue o console e insira o cartão SD no computador.
+2. Abra a pasta `Traducao-Amanhecer`, gerada pelo instalador.
+3. Copie a pasta `romfs` para `/luma/titles/0004000000125500/` no cartão SD. Caso as pastas não existam, crie-as.
+4. A estrutura final deve ficar assim:
+
+   ```text
+   SD:/
+   └── luma/
+       └── titles/
+           └── 0004000000125500/
+               └── romfs/
+                   └── message/
+                       └── us/
+                           └── use.gmsg
 
 ### 🖼️ Texturas traduzidas
 
